@@ -1,8 +1,8 @@
 class ClaudeBadge < Formula
   desc "Colored profile badge for Claude Desktop windows and the macOS menu bar"
   homepage "https://github.com/oldentech/claude-badge"
-  url "https://github.com/oldentech/claude-badge/archive/refs/tags/v0.3.0.tar.gz"
-  sha256 "0c9e9a45d04f50c4fb9dcb972cf9225936e9fd765f46849cab754fdf16edc644"
+  url "https://github.com/oldentech/claude-badge/archive/refs/tags/v0.3.1.tar.gz"
+  sha256 "5c07c6d1bd4a37c3a77418bd4c8d2699bb690f9fcdc89bf730797f902fd52c1e"
   license "MIT"
   head "https://github.com/oldentech/claude-badge.git", branch: "main"
 
