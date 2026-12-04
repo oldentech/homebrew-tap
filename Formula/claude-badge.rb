@@ -1,15 +1,17 @@
 class ClaudeBadge < Formula
   desc "Colored profile badge for Claude Desktop windows and the macOS menu bar"
   homepage "https://github.com/oldentech/claude-badge"
-  url "https://github.com/oldentech/claude-badge/archive/refs/tags/v0.3.1.tar.gz"
-  sha256 "5c07c6d1bd4a37c3a77418bd4c8d2699bb690f9fcdc89bf730797f902fd52c1e"
+  url "https://github.com/oldentech/claude-badge/archive/refs/tags/v0.3.2.tar.gz"
+  sha256 "e12a6f2e6aa6ec2a76793f71b60c53043388c0ea71b64b6553df0dd2d23f1c82"
   license "MIT"
   head "https://github.com/oldentech/claude-badge.git", branch: "main"
 
   depends_on macos: :ventura
 
   def install
-    # build.sh compiles with swiftc from the Xcode Command Line Tools and signs ad hoc.
+    # build.sh compiles with swiftc from the Xcode Command Line Tools. Sign ad hoc: the
+    # build must not depend on, or wait for, the user's keychain.
+    ENV["CLAUDE_BADGE_SIGN_IDENTITY"] = "-"
     system "./build.sh", prefix
   end
 
@@ -30,8 +32,10 @@ class ClaudeBadge < Formula
       Configuration: ~/.config/claude-badge/variants.json
       (created by "Open Configuration…" in the badge menu).
 
-      If you use "Center on Active Pane", switch Claude Badge off and on again in
-      System Settings > Privacy & Security > Accessibility after every upgrade.
+      If you use "Center on Active Pane", allow Claude Badge again after every
+      upgrade: Claude Badge asks at launch. If the old entry blocks it, run
+        tccutil reset Accessibility de.oldentech.claude-badge
+      and restart Claude Badge.
     EOS
   end
 
